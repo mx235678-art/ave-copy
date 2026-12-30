@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>复制群号</title>
+<style>body{font-family:sans-serif;background:#fdf7f5;padding:24px;text-align:center}h2{color:#2b1215}#g{font-size:22px;font-weight:bold;color:#c92a2a;word-break:break-all;margin:20px 0}button{background:#d95d7a;color:#fff;border:0;border-radius:10px;padding:16px 32px;font-size:18px;font-weight:bold}#tip{color:#966267;margin-top:14px}</style></head>
+<body><h2>AVE 群号</h2><div id="g"></div><button id="b">一键复制群号</button><div id="tip"></div>
+<script>
+var g=new URLSearchParams(location.search).get('g')||'';
+document.getElementById('g').textContent=g;
+function copy(){navigator.clipboard.writeText(g).then(function(){document.getElementById('tip').textContent='已复制，去 AVE 粘贴搜群';}).catch(function(){var t=document.createElement('textarea');t.value=g;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();document.getElementById('tip').textContent='已复制，去 AVE 粘贴搜群';});}
+document.getElementById('b').onclick=copy;
+if(g)copy();
+</script></body></html>
